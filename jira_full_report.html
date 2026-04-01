@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Squad Clyvo Med — Relatório Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-50:  #f0f6ff;
+  --blue-100: #daeaff;
+  --blue-200: #b8d5ff;
+  --blue-400: #5fa3e8;
+  --blue-600: #2a78cc;
+  --blue-800: #1a4f8a;
+  --gray-50:  #f8f9fb;
+  --gray-100: #eef0f4;
+  --gray-200: #dde1e9;
+  --gray-300: #c8cdd8;
+  --gray-400: #9ba3b4;
+  --gray-600: #5c6475;
+  --gray-800: #2b3142;
+  --red:      #e05252;
+  --amber:    #d98b2a;
+  --green:    #3b9a6a;
+  --purple:   #7460d4;
+  --red-bg:   #fff5f5; --red-brd:  #fdd5d5; --red-txt:  #c0282a;
+  --amb-bg:   #fffbf0; --amb-brd:  #fde8a8; --amb-txt:  #a05c10;
+  --grn-bg:   #f0faf5; --grn-brd:  #b6e5cf; --grn-txt:  #1d7a4a;
+  --pur-bg:   #f5f3ff; --pur-brd:  #d4ccf9; --pur-txt:  #5b48c0;
+  --r: 12px; --rs: 6px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-800);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #1a4f8a 0%, #2a78cc 55%, #5fa3e8 100%);
+  padding: 52px 64px 46px;
+  position: relative; overflow: hidden;
+}
+.header::before {
+  content:''; position:absolute; width:600px; height:600px; border-radius:50%;
+  background:rgba(255,255,255,.04); top:-200px; right:-100px; pointer-events:none;
+}
+.header::after {
+  content:''; position:absolute; width:300px; height:300px; border-radius:50%;
+  background:rgba(255,255,255,.06); bottom:-100px; left:200px; pointer-events:none;
+}
+.header-inner { max-width:1080px; margin:0 auto; padding:0 48px; position:relative; z-index:1; }
+.header-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:28px; }
+.header-tag {
+  font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(255,255,255,.65); background:rgba(255,255,255,.12);
+  padding:5px 14px; border-radius:100px; border:1px solid rgba(255,255,255,.15);
+}
+.header-date { font-size:13px; color:rgba(255,255,255,.5); }
+.header-title {
+  font-family:'DM Serif Display',serif; font-size:42px; color:#fff;
+  line-height:1.12; margin-bottom:10px;
+}
+.header-title em { font-style:italic; color:rgba(255,255,255,.7); }
+.header-sub { color:rgba(255,255,255,.6); font-size:14px; font-weight:300; max-width:520px; }
+
+/* ── PAGE ── */
+.page { max-width:1080px; margin:0 auto; padding:0 48px 80px; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--blue-600); font-weight:500; margin-bottom:16px; padding-top:44px;
+  display:flex; align-items:center; gap:10px;
+}
+.section-label::after { content:''; flex:1; height:1px; background:var(--gray-200); }
+
+/* ── METRIC CARDS ── */
+.metrics-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:8px; }
+.metric-card {
+  background:#fff; border:1px solid var(--gray-200); border-radius:var(--r);
+  padding:20px 22px; transition:box-shadow .2s;
+}
+.metric-card:hover { box-shadow:0 4px 24px rgba(42,120,204,.08); }
+.metric-card .label { font-size:12px; color:var(--gray-400); font-weight:500; letter-spacing:.03em; text-transform:uppercase; margin-bottom:8px; }
+.metric-card .value { font-family:'DM Serif Display',serif; font-size:38px; line-height:1; margin-bottom:6px; }
+.metric-card .sub { font-size:12px; color:var(--gray-400); }
+.metric-card.blue .value { color:var(--blue-600); }
+.metric-card.red  .value { color:var(--red); }
+.metric-card.green .value { color:var(--green); }
+.metric-card.amber .value { color:var(--amber); }
+
+/* ── STATUS BAR ── */
+.status-section { background:#fff; border:1px solid var(--gray-200); border-radius:var(--r); padding:28px 32px; margin-bottom:16px; }
+.status-section h3 { font-size:14px; font-weight:500; color:var(--gray-600); margin-bottom:20px; letter-spacing:.02em; }
+.status-bar-wrap { display:flex; height:10px; border-radius:100px; overflow:hidden; margin-bottom:16px; gap:2px; }
+.status-bar-wrap span { display:block; height:100%; }
+.status-legend { display:flex; flex-wrap:wrap; gap:16px; }
+.legend-item { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--gray-600); }
+.legend-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+.legend-count { font-weight:500; color:var(--gray-800); margin-left:2px; }
+
+/* ── TWO / THREE COL ── */
+.two-col   { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+
+/* ── CARD ── */
+.card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--r); padding:24px 26px; }
+.card h3 { font-size:14px; font-weight:500; color:var(--gray-600); margin-bottom:18px; letter-spacing:.02em; }
+
+/* ── ALERT CARD ── */
+.alert-card { border-radius:var(--r); padding:16px 20px; display:flex; gap:14px; align-items:flex-start; margin-bottom:10px; }
+.alert-card.danger { background:var(--red-bg); border:1px solid var(--red-brd); }
+.alert-card.warn   { background:var(--amb-bg); border:1px solid var(--amb-brd); }
+.alert-card.info   { background:var(--blue-50); border:1px solid var(--blue-100); }
+.alert-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.danger .alert-icon { background:var(--red-brd); }
+.warn   .alert-icon { background:var(--amb-brd); }
+.info   .alert-icon { background:var(--blue-100); }
+.alert-content strong { display:block; font-size:13px; font-weight:500; color:var(--gray-800); margin-bottom:3px; }
+.alert-content p { font-size:13px; color:var(--gray-600); line-height:1.5; }
+
+/* ── PERSON ROWS ── */
+.person-row { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--gray-100); }
+.person-row:last-child { border-bottom:none; }
+.avatar { width:30px; height:30px; border-radius:50%; background:var(--blue-100); color:var(--blue-800); font-size:11px; font-weight:500; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.person-name { flex:1; font-size:13px; color:var(--gray-800); }
+.bar-bg { flex:2; height:5px; background:var(--gray-100); border-radius:100px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:100px; }
+.bar-num { font-size:12px; font-weight:500; color:var(--gray-600); min-width:28px; text-align:right; }
+
+/* ── BUG / EPIC TABLES ── */
+.data-table { width:100%; border-collapse:collapse; }
+.data-table th { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--gray-400); font-weight:500; padding:0 12px 10px 0; text-align:left; border-bottom:1px solid var(--gray-200); }
+.data-table td { padding:10px 12px 10px 0; font-size:13px; border-bottom:1px solid var(--gray-100); vertical-align:middle; }
+.data-table tr:last-child td { border-bottom:none; }
+.data-table tr:hover td { background:var(--gray-50); }
+
+/* ── BADGES ── */
+.badge { display:inline-flex; align-items:center; font-size:11px; font-weight:500; padding:3px 9px; border-radius:100px; white-space:nowrap; }
+.bdg-wait { background:var(--gray-100); color:var(--gray-600); }
+.bdg-dev  { background:#e8f2ff; color:#1a5fa0; }
+.bdg-cr   { background:var(--pur-bg); color:var(--pur-txt); }
+.bdg-test { background:#fff8e8; color:#a05c10; }
+.bdg-done { background:var(--grn-bg); color:var(--grn-txt); }
+.bdg-p0   { background:#ffe0e0; color:#c0282a; }
+.bdg-p1   { background:#fff0d8; color:#a05c10; }
+.bdg-p2   { background:#e8f4ff; color:#1a5fa0; }
+.bdg-epic { background:#ede9ff; color:#5b48c0; }
+.bdg-hist { background:#e8f2ff; color:#1a5fa0; }
+.bdg-sub  { background:var(--gray-100); color:var(--gray-600); }
+.bdg-bug  { background:#ffe0e0; color:#c0282a; }
+.bdg-task { background:var(--grn-bg); color:var(--grn-txt); }
+
+/* ── KEY CHIP ── */
+.key-chip { font-size:11px; font-weight:500; color:var(--blue-600); background:var(--blue-50); padding:3px 8px; border-radius:4px; font-family:monospace; white-space:nowrap; display:inline-block; }
+
+/* ── EPIC CARD ── */
+.epic-card { border:1px solid var(--gray-200); border-radius:var(--r); padding:16px 20px; margin-bottom:10px; transition:box-shadow .15s; }
+.epic-card:hover { box-shadow:0 2px 12px rgba(42,120,204,.08); }
+.epic-card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px; }
+.epic-card-title { font-size:14px; font-weight:500; color:var(--gray-800); }
+.epic-card-meta  { font-size:12px; color:var(--gray-400); margin-top:2px; }
+.child-pills { display:flex; flex-wrap:wrap; gap:6px; }
+.child-pill  { font-size:11px; padding:3px 9px; border-radius:100px; font-weight:500; }
+.cp-wait { background:var(--gray-100); color:var(--gray-600); }
+.cp-dev  { background:#e8f2ff; color:#1a5fa0; }
+.cp-cr   { background:var(--pur-bg); color:var(--pur-txt); }
+
+/* ── EPIC LIST (overview) ── */
+.epic-item { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--gray-100); font-size:13px; }
+.epic-item:last-child { border-bottom:none; }
+.epic-dot { width:8px; height:8px; border-radius:50%; background:var(--gray-300); flex-shrink:0; }
+.epic-name { flex:1; color:var(--gray-800); }
+
+/* ── REC CARDS ── */
+.rec-card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--r); padding:20px 24px; display:flex; gap:16px; }
+.rec-num  { font-family:'DM Serif Display',serif; font-size:28px; color:var(--blue-200); line-height:1; flex-shrink:0; min-width:28px; }
+.rec-title { font-size:14px; font-weight:500; color:var(--gray-800); margin-bottom:5px; }
+.rec-text  { font-size:13px; color:var(--gray-600); line-height:1.55; }
+.rec-pill  { display:inline-block; font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; padding:2px 8px; border-radius:100px; margin-top:8px; }
+.pill-urgent { background:#ffe0e0; color:#c0282a; }
+.pill-process { background:var(--blue-50); color:var(--blue-800); }
+.pill-people  { background:var(--grn-bg); color:var(--grn-txt); }
+
+/* ── DIVIDER ── */
+.section-divider { border:none; border-top:2px solid var(--gray-200); margin:52px 0 0; }
+
+/* ── SUMMARY STRIP (tabs header) ── */
+.summary-strip {
+  display:grid; grid-template-columns:repeat(5,1fr); gap:1px;
+  background:var(--gray-200); border:1px solid var(--gray-200);
+  border-radius:var(--r); overflow:hidden; margin:4px 0 0;
+}
+.sum-cell { background:#fff; padding:16px 18px; cursor:pointer; transition:background .15s; }
+.sum-cell:hover { background:var(--blue-50); }
+.sum-cell.sc-active { background:var(--blue-50); border-bottom:2px solid var(--blue-600); }
+.sc-num { font-family:'DM Serif Display',serif; font-size:28px; line-height:1; margin-bottom:4px; }
+.sc-lbl { font-size:11px; color:var(--gray-600); line-height:1.4; }
+.c-red  .sc-num { color:var(--red-txt); }
+.c-amb  .sc-num { color:var(--amb-txt); }
+.c-blue2 .sc-num { color:var(--blue-600); }
+.c-grn  .sc-num { color:var(--grn-txt); }
+.c-pur  .sc-num { color:var(--pur-txt); }
+
+/* ── TAB NAV ── */
+.tab-nav {
+  display:flex; gap:2px; margin:28px 0 0;
+  background:var(--gray-100); border-radius:var(--r) var(--r) 0 0;
+  padding:6px 6px 0; border:1px solid var(--gray-200); border-bottom:none;
+  overflow-x:auto;
+}
+.tab-btn {
+  padding:9px 16px; border:none; background:transparent; cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500;
+  color:var(--gray-600); border-radius:var(--rs) var(--rs) 0 0;
+  transition:all .15s; white-space:nowrap; flex-shrink:0;
+}
+.tab-btn:hover { background:rgba(255,255,255,.7); color:var(--gray-800); }
+.tab-btn.tab-active { background:#fff; color:var(--blue-600); box-shadow:0 -1px 0 0 var(--gray-200),1px 0 0 var(--gray-200),-1px 0 0 var(--gray-200); }
+.tab-count { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:100px; font-size:10px; font-weight:500; margin-left:6px; }
+.tab-btn.tab-active .tab-count { background:var(--blue-100); color:var(--blue-800); }
+.tab-btn:not(.tab-active) .tab-count { background:var(--gray-200); color:var(--gray-600); }
+
+/* ── TAB PANEL ── */
+.tab-panel { display:none; background:#fff; border:1px solid var(--gray-200); border-radius:0 0 var(--r) var(--r); border-top:none; padding:28px 28px 32px; }
+.tab-panel.tab-active { display:block; animation:fadeUp .22s ease both; }
+.panel-title { font-size:16px; font-weight:500; color:var(--gray-800); margin-bottom:4px; }
+.panel-desc  { font-size:13px; color:var(--gray-600); line-height:1.55; max-width:680px; margin-bottom:20px; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+.flt-btn { padding:5px 12px; border:1px solid var(--gray-200); background:#fff; border-radius:100px; font-size:12px; font-weight:500; cursor:pointer; color:var(--gray-600); transition:all .15s; font-family:'DM Sans',sans-serif; }
+.flt-btn:hover { border-color:var(--blue-400); color:var(--blue-600); }
+.flt-btn.flt-active { background:var(--blue-600); border-color:var(--blue-600); color:#fff; }
+
+/* ── SEARCH ── */
+.search-wrap { position:relative; margin-bottom:14px; }
+.search-wrap input { width:100%; padding:9px 14px 9px 36px; border:1px solid var(--gray-200); border-radius:var(--rs); font-family:'DM Sans',sans-serif; font-size:13px; color:var(--gray-800); background:#fff; outline:none; transition:border .15s; }
+.search-wrap input:focus { border-color:var(--blue-400); }
+.search-icon { position:absolute; left:11px; top:50%; transform:translateY(-50%); color:var(--gray-400); font-size:14px; pointer-events:none; }
+
+/* ── TALLY ── */
+.tally { font-size:12px; color:var(--gray-400); margin-bottom:12px; }
+.tally strong { color:var(--gray-800); }
+
+/* ── P0 BANNER ── */
+.p0-banner { background:var(--red-bg); border:1px solid var(--red-brd); border-radius:var(--r); padding:14px 18px; margin-bottom:18px; display:flex; align-items:flex-start; gap:12px; font-size:13px; }
+.p0-banner strong { color:var(--red-txt); }
+.p0-banner p { color:var(--gray-600); margin-top:2px; line-height:1.5; }
+
+/* ── FOOTER ── */
+.footer { border-top:1px solid var(--gray-200); padding:24px 0 0; margin-top:48px; display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--gray-400); }
+.footer strong { color:var(--gray-600); }
+
+/* ── ANIMS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.ani { animation:fadeUp .35s ease both; }
+.d1{animation-delay:.05s} .d2{animation-delay:.10s} .d3{animation-delay:.15s} .d4{animation-delay:.20s} .d5{animation-delay:.25s}
+
+.empty-state { text-align:center; padding:40px 20px; color:var(--gray-400); font-size:13px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <span class="header-tag">Squad Clyvo Med · Projeto CMD</span>
+      <span class="header-date">Gerado em 01 de abril de 2026</span>
+    </div>
+    <h1 class="header-title">Relatório Completo de<br><em>Produtividade & Diagnóstico</em></h1>
+    <p class="header-sub">483 itens analisados. Visão geral + cinco pontos críticos destrinchados. Referência: Scrum, Kanban e Shape Up (37Signals).</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PAGE ════════════════════════════ -->
+<div class="page">
+
+  <!-- VISÃO GERAL -->
+  <div class="section-label">Visão geral</div>
+
+  <div class="metrics-grid">
+    <div class="metric-card blue ani d1">
+      <div class="label">Total de itens</div>
+      <div class="value">483</div>
+      <div class="sub">1 projeto exportado</div>
+    </div>
+    <div class="metric-card green ani d2">
+      <div class="label">Concluídos</div>
+      <div class="value">106</div>
+      <div class="sub">22% do total</div>
+    </div>
+    <div class="metric-card amber ani d3">
+      <div class="label">Em andamento</div>
+      <div class="value">229</div>
+      <div class="sub">Dev · CR · QA · Teste</div>
+    </div>
+    <div class="metric-card red ani d4">
+      <div class="label">Aguardando</div>
+      <div class="value">148</div>
+      <div class="sub">31% parado no backlog</div>
+    </div>
+  </div>
+
+  <div class="status-section ani d5">
+    <h3>Distribuição de status</h3>
+    <div class="status-bar-wrap">
+      <span style="flex:148;background:#e05252"></span>
+      <span style="flex:85;background:#5fa3e8"></span>
+      <span style="flex:87;background:#d98b2a"></span>
+      <span style="flex:48;background:#7460d4"></span>
+      <span style="flex:9;background:#3b9a6a"></span>
+      <span style="flex:106;background:#3b9a6a;opacity:.4"></span>
+    </div>
+    <div class="status-legend">
+      <div class="legend-item"><span class="legend-dot" style="background:#e05252"></span>Aguardando <span class="legend-count">148</span></div>
+      <div class="legend-item"><span class="legend-dot" style="background:#5fa3e8"></span>Em desenvolvimento <span class="legend-count">85</span></div>
+      <div class="legend-item"><span class="legend-dot" style="background:#d98b2a"></span>Pronto p/ teste <span class="legend-count">87</span></div>
+      <div class="legend-item"><span class="legend-dot" style="background:#7460d4"></span>Code review <span class="legend-count">48</span></div>
+      <div class="legend-item"><span class="legend-dot" style="background:#3b9a6a"></span>QA Testing <span class="legend-count">9</span></div>
+      <div class="legend-item"><span class="legend-dot" style="background:#3b9a6a;opacity:.4"></span>Concluído <span class="legend-count">106</span></div>
+    </div>
+  </div>
+
+  <!-- ALERTAS -->
+  <div class="section-label">Alertas críticos</div>
+
+  <div class="alert-card danger">
+    <div class="alert-icon">🔴</div>
+    <div class="alert-content">
+      <strong>CMD-78 — Pai "Concluído" com 20 subtarefas abertas</strong>
+      <p>A história "VETPRO- Reporte de Bugs pré demonstração 24/02" foi encerrada mas todos os 20 bugs filhos (CMD-79 a CMD-98) permanecem AGUARDANDO. O encerramento registrou a conclusão do <em>diagnóstico</em>, não da <em>correção</em>. Mesmo padrão em CMD-369 (1 subtarefa aberta).</p>
+    </div>
+  </div>
+  <div class="alert-card danger">
+    <div class="alert-icon">🔴</div>
+    <div class="alert-content">
+      <strong>7 Bugs P0 órfãos — sem responsável e sem sprint</strong>
+      <p>Erros críticos de IA médica veterinária: geração de receita sem validação clínica, falha de interpretação contextual, "ERRO SERVIDOR" ao solicitar exame. Todos derivados do CMD-78, jamais priorizados formalmente.</p>
+    </div>
+  </div>
+  <div class="alert-card warn">
+    <div class="alert-icon">🟡</div>
+    <div class="alert-content">
+      <strong>9 Epics travados em AGUARDANDO</strong>
+      <p>"Evolução da IA", "Acessibilidade", "Dispensador de Receita", "Home", "Fluxo de Aquisição Web" — linhas inteiras de valor sem iterações ativas. Epics parados indicam ausência de betting/cycle planning.</p>
+    </div>
+  </div>
+  <div class="alert-card warn">
+    <div class="alert-icon">🟡</div>
+    <div class="alert-content">
+      <strong>80 itens sem responsável (17%)</strong>
+      <p>36 Histórias e 32 Subtarefas sem assignee. Impossível calcular velocity, throughput ou burndown confiáveis sem accountability por item.</p>
+    </div>
+  </div>
+  <div class="alert-card info">
+    <div class="alert-icon">🔵</div>
+    <div class="alert-content">
+      <strong>32 Histórias sem subtarefas</strong>
+      <p>Histórias em "Em Desenvolvimento" ou "Code Review" sem nenhuma tarefa visível. Na linguagem do Shape Up, são itens <em>unshaped</em>: progresso invisível para gestão e métricas de velocity não confiáveis.</p>
+    </div>
+  </div>
+
+  <!-- GARGALOS -->
+  <div class="section-label">Gargalos de fluxo</div>
+  <div class="two-col">
+    <div class="card">
+      <h3>Code review por pessoa — 48 itens represados</h3>
+      <div id="cr-list"></div>
+    </div>
+    <div class="card">
+      <h3>Carga de trabalho ativa por pessoa</h3>
+      <div id="wl-list"></div>
+    </div>
+  </div>
+
+  <!-- EPICS -->
+  <div class="section-label">Epics sem progresso</div>
+  <div class="card">
+    <h3>9 Epics com status AGUARDANDO — sem iterações ativas</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px">
+      <div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-395</span><span class="epic-name">Evolução da IA</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-360</span><span class="epic-name">Implementação de Acessibilidade</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-271</span><span class="epic-name">Tela de Documentos Gerados</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-135</span><span class="epic-name">Fluxo de Aquisição — Web</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-486</span><span class="epic-name">Melhorias de Sistema V1</span></div>
+      </div>
+      <div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-106</span><span class="epic-name">Dispensador de Receita</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-104</span><span class="epic-name">Pacientes</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-101</span><span class="epic-name">Notificações</span></div>
+        <div class="epic-item"><div class="epic-dot"></div><span class="key-chip">CMD-100</span><span class="epic-name">Home</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RECOMENDAÇÕES -->
+  <div class="section-label">Recomendações de melhoria</div>
+  <div class="three-col">
+    <div class="rec-card">
+      <div class="rec-num">01</div>
+      <div><div class="rec-title">Reabrir e priorizar CMD-78</div><div class="rec-text">Mover status para "Em andamento". Distribuir os 7 P0s no próximo sprint. Configurar no Jira regra que bloqueia fechar pai com filhos abertos.</div><span class="rec-pill pill-urgent">Urgente</span></div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">02</div>
+      <div><div class="rec-title">Sessão semanal de desbloqueio de CR</div><div class="rec-text">48 itens em code review é um represamento crítico. Instituir mob review semanal. Giovani Souza com 11 itens é o maior gargalo individual.</div><span class="rec-pill pill-process">Processo</span></div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">03</div>
+      <div><div class="rec-title">Betting table para epics parados</div><div class="rec-text">9 epics parados precisam entrar num betting table formal (Shape Up) ou ser descartados. Backlog sem decisão ativa é desperdício cognitivo.</div><span class="rec-pill pill-process">Shape Up</span></div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">04</div>
+      <div><div class="rec-title">Redistribuir carga de João Bezerra</div><div class="rec-text">65 itens ativos — quase o dobro da média. Risco real de burnout e gargalo humano. Mapear quais podem ser re-atribuídos sem perda de contexto.</div><span class="rec-pill pill-people">Pessoas</span></div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">05</div>
+      <div><div class="rec-title">Atribuir os 80 itens sem responsável</div><div class="rec-text">Priorizar as 36 Histórias sem dono — são as que mais impactam métricas de velocity e throughput. Sem assignee não há compromisso rastreável.</div><span class="rec-pill pill-process">Processo</span></div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">06</div>
+      <div><div class="rec-title">Quebrar as 32 histórias sem subtarefas</div><div class="rec-text">Histórias em dev sem breakdown tornam progresso invisível. Shape Up: definir scopes + tarefas antes de iniciar o ciclo de build.</div><span class="rec-pill pill-process">Shape Up</span></div>
+    </div>
+  </div>
+
+  <!-- ════════════ SEÇÃO DETALHADA ════════════ -->
+  <hr class="section-divider">
+  <div class="section-label" style="padding-top:44px">Diagnóstico detalhado — itens por categoria</div>
+
+  <!-- SUMMARY STRIP clicável -->
+  <div class="summary-strip">
+    <div class="sum-cell c-blue2 sc-active" id="sc-0" onclick="switchTab(0)">
+      <div class="sc-num">32</div><div class="sc-lbl">Histórias sem subtarefas</div>
+    </div>
+    <div class="sum-cell c-amb" id="sc-1" onclick="switchTab(1)">
+      <div class="sc-num">80</div><div class="sc-lbl">Itens sem responsável</div>
+    </div>
+    <div class="sum-cell c-pur" id="sc-2" onclick="switchTab(2)">
+      <div class="sc-num">9</div><div class="sc-lbl">Epics aguardando</div>
+    </div>
+    <div class="sum-cell c-red" id="sc-3" onclick="switchTab(3)">
+      <div class="sc-num">7</div><div class="sc-lbl">Bugs P0 órfãos</div>
+    </div>
+    <div class="sum-cell c-grn" id="sc-4" onclick="switchTab(4)">
+      <div class="sc-num">2</div><div class="sc-lbl">Pais c/ filhos abertos</div>
+    </div>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn tab-active" id="tb-0" onclick="switchTab(0)">Histórias sem subtarefas <span class="tab-count">32</span></button>
+    <button class="tab-btn" id="tb-1" onclick="switchTab(1)">Sem responsável <span class="tab-count">80</span></button>
+    <button class="tab-btn" id="tb-2" onclick="switchTab(2)">Epics parados <span class="tab-count">9</span></button>
+    <button class="tab-btn" id="tb-3" onclick="switchTab(3)">Bugs P0 órfãos <span class="tab-count">7</span></button>
+    <button class="tab-btn" id="tb-4" onclick="switchTab(4)">Pais × filhos <span class="tab-count">2</span></button>
+  </div>
+
+  <!-- ── TAB 0 ── -->
+  <div class="tab-panel tab-active" id="tp-0">
+    <div class="panel-title">Histórias sem subtarefas</div>
+    <div class="panel-desc">32 histórias sem nenhum breakdown de tarefas. Itens "Em Desenvolvimento" ou "Code Review" nessa condição são caixas-pretas — progresso invisível para gestão e métricas de velocity não confiáveis.</div>
+    <div class="filter-bar" id="fb0">
+      <button class="flt-btn flt-active" onclick="filterStories('all',this)">Todos (32)</button>
+      <button class="flt-btn" onclick="filterStories('AGUARDANDO',this)">Aguardando (12)</button>
+      <button class="flt-btn" onclick="filterStories('Em Desenvolvimento',this)">Em Desenvolvimento (7)</button>
+      <button class="flt-btn" onclick="filterStories('code review',this)">Code Review (6)</button>
+      <button class="flt-btn" onclick="filterStories('Concluído',this)">Concluído (7)</button>
+    </div>
+    <div class="tally" id="tally0"></div>
+    <table class="data-table"><thead><tr>
+      <th style="width:110px">Chave</th><th>Resumo</th>
+      <th style="width:160px">Status</th><th style="width:160px">Responsável</th>
+    </tr></thead><tbody id="body0"></tbody></table>
+  </div>
+
+  <!-- ── TAB 1 ── -->
+  <div class="tab-panel" id="tp-1">
+    <div class="panel-title">Itens sem responsável (17% do total)</div>
+    <div class="panel-desc">80 itens sem nenhum assignee. Sem dono não há compromisso de entrega. Impossível calcular burndown, velocity ou throughput confiáveis nesses itens.</div>
+    <div class="filter-bar" id="fb1">
+      <button class="flt-btn flt-active" onclick="filterNoAssign('all',this)">Todos (80)</button>
+      <button class="flt-btn" onclick="filterNoAssign('Epic',this)">Epic (9)</button>
+      <button class="flt-btn" onclick="filterNoAssign('História',this)">História (36)</button>
+      <button class="flt-btn" onclick="filterNoAssign('Subtarefa',this)">Subtarefa (32)</button>
+      <button class="flt-btn" onclick="filterNoAssign('Tarefa',this)">Tarefa (3)</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Filtrar por chave ou resumo…" oninput="searchNoAssign(this.value)">
+    </div>
+    <div class="tally" id="tally1"></div>
+    <table class="data-table"><thead><tr>
+      <th style="width:110px">Chave</th><th>Resumo</th>
+      <th style="width:100px">Tipo</th><th style="width:160px">Status</th>
+    </tr></thead><tbody id="body1"></tbody></table>
+  </div>
+
+  <!-- ── TAB 2 ── -->
+  <div class="tab-panel" id="tp-2">
+    <div class="panel-title">Epics com status AGUARDANDO</div>
+    <div class="panel-desc">9 Epics sem iterações ativas. Nota: alguns têm histórias filhas em andamento, indicando que a Epic não está sendo atualizada em paralelo ao progresso real dos filhos.</div>
+    <div id="epics-detail"></div>
+  </div>
+
+  <!-- ── TAB 3 ── -->
+  <div class="tab-panel" id="tp-3">
+    <div class="panel-title">Bugs P0 — sem responsável e sem sprint</div>
+    <div class="panel-desc">7 bugs críticos derivados do CMD-78 (história encerrada prematuramente). Erros graves de IA veterinária jamais priorizados formalmente.</div>
+    <div class="p0-banner">
+      <span style="font-size:18px">🔴</span>
+      <div>
+        <strong>Todos derivados do CMD-78</strong>
+        <p>A história pai foi marcada como "Concluído" em fevereiro/26. Seus 20 bugs filhos ficaram órfãos no backlog. Os 7 P0 abaixo nunca receberam responsável nem foram alocados em sprint.</p>
+      </div>
+    </div>
+    <table class="data-table"><thead><tr>
+      <th style="width:110px">Chave</th><th>Descrição do bug</th>
+      <th style="width:70px">Prior.</th><th style="width:120px">Status</th><th style="width:90px">Pai</th>
+    </tr></thead><tbody id="body3"></tbody></table>
+  </div>
+
+  <!-- ── TAB 4 ── -->
+  <div class="tab-panel" id="tp-4">
+    <div class="panel-title">Itens pai "Concluídos" com subtarefas abertas</div>
+    <div class="panel-desc">2 casos onde o item pai foi fechado antes de todos os filhos serem resolvidos. O CMD-78 concentra 20 filhos todos AGUARDANDO, incluindo 7 P0.</div>
+    <div id="parents-detail"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>Fonte: <strong>Jira Export · CMD (SQUAD CLYVO MED)</strong> — 483 itens · Sprints 1 e 2</div>
+    <div>Referência: <strong>Scrum · Kanban · Shape Up (37Signals)</strong></div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────
+const stories = [
+  {key:"CMD-490",summary:"Reconhecimento Facial ao Trocar Senha",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-489",summary:"Token de Assinatura vencido",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-488",summary:"Precificar Valor de Consulta para Especialidade - Perfil",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-487",summary:"Precificar Valor de Consulta para Especialidade - Cadastro",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-140",summary:"Fluxo de Aquisição",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-123",summary:"Criação de Agenda por IA",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-118",summary:"[User Settings] Meus Recebimentos",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-117",summary:"[User Settings] Meios de pagamento",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-116",summary:"[User Settings] Assinatura de Planos",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-59",summary:"Dispensação da Farmácia - Cadastro do farmacêutico",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-58",summary:"Dispensação da Farmácia - Cadastro da Farmácia",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-57",summary:"Dispensação da Farmácia - Fluxo de baixa do documento",status:"AGUARDANDO",assignee:""},
+  {key:"CMD-282",summary:"Retorno fora do Limite Disponível e Liberação de Slot",status:"Em Desenvolvimento",assignee:"Giovani Souza"},
+  {key:"CMD-281",summary:"Cancelamento Marcado Pelo Médico",status:"Em Desenvolvimento",assignee:"Giovani Souza"},
+  {key:"CMD-280",summary:"Retorno Marcado pelo Médico",status:"Em Desenvolvimento",assignee:"Giovani Souza"},
+  {key:"CMD-139",summary:"Fluxo para Atendimento",status:"Em Desenvolvimento",assignee:"David Soares"},
+  {key:"CMD-138",summary:"Fluxo de Cancelamento",status:"Em Desenvolvimento",assignee:"David Soares"},
+  {key:"CMD-137",summary:"Fluxo de Reagendamento",status:"Em Desenvolvimento",assignee:"David Soares"},
+  {key:"CMD-136",summary:"Fluxo de Aquisição",status:"Em Desenvolvimento",assignee:"David Soares"},
+  {key:"CMD-141",summary:"Esqueci a Senha",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-111",summary:"Desfazendo a dispensa",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-110",summary:"Dispensando a Receita",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-109",summary:"Tela de Receita",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-108",summary:"Login",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-107",summary:"Cadastro",status:"code review",assignee:"Giovani Souza"},
+  {key:"CMD-63",summary:"[Site] Inglês e Espanhol",status:"Concluído",assignee:"diego.silva"},
+  {key:"CMD-62",summary:"[Site] Ajuste da copy site",status:"Concluído",assignee:"diego.silva"},
+  {key:"CMD-61",summary:"Versionamento 1.5",status:"Concluído",assignee:"diego.silva"},
+  {key:"CMD-55",summary:"Integração Soluti",status:"Concluído",assignee:""},
+  {key:"CMD-54",summary:"Integração Plurio",status:"Concluído",assignee:""},
+  {key:"CMD-9",summary:"Integração com FACETEC",status:"Concluído",assignee:"Jorge Falca"},
+  {key:"CMD-7",summary:"Documentos LGPD e Termos de Uso",status:"Concluído",assignee:""},
+];
+
+const noAssignee = [
+  {key:"CMD-486",type:"Epic",summary:"Melhorias de Sistema - V1",status:"AGUARDANDO"},
+  {key:"CMD-395",type:"Epic",summary:"Evolução da IA",status:"AGUARDANDO"},
+  {key:"CMD-360",type:"Epic",summary:"Implementação de requisitos de acessibilidade",status:"AGUARDANDO"},
+  {key:"CMD-135",type:"Epic",summary:"[CLYVO MED] [V1] Fluxo de Aquisição - Web",status:"AGUARDANDO"},
+  {key:"CMD-106",type:"Epic",summary:"[CLYVO MED] [V1] - Dispensador de Receita",status:"AGUARDANDO"},
+  {key:"CMD-60",type:"Epic",summary:"[CLYVO] - Site Institucional",status:"Concluído"},
+  {key:"CMD-48",type:"Epic",summary:"[CLYVO-MED] [v0] Médico - Minha Conta",status:"Concluído"},
+  {key:"CMD-10",type:"Epic",summary:"[CLYVO-MED] [v0] Médico - Login",status:"Concluído"},
+  {key:"CMD-1",type:"Epic",summary:"[CLYVO-MED] [v0] Médico - Cadastro de Usuário",status:"Concluído"},
+  {key:"CMD-490",type:"História",summary:"Reconhecimento Facial ao Trocar Senha",status:"AGUARDANDO"},
+  {key:"CMD-489",type:"História",summary:"Token de Assinatura vencido",status:"AGUARDANDO"},
+  {key:"CMD-488",type:"História",summary:"Precificar Valor de Consulta para Especialidade - Perfil",status:"AGUARDANDO"},
+  {key:"CMD-487",type:"História",summary:"Precificar Valor de Consulta para Especialidade - Cadastro",status:"AGUARDANDO"},
+  {key:"CMD-140",type:"História",summary:"Fluxo de Aquisição",status:"AGUARDANDO"},
+  {key:"CMD-125",type:"História",summary:"Retorno",status:"AGUARDANDO"},
+  {key:"CMD-123",type:"História",summary:"Criação de Agenda por IA",status:"AGUARDANDO"},
+  {key:"CMD-118",type:"História",summary:"[User Settings] Meus Recebimentos",status:"AGUARDANDO"},
+  {key:"CMD-117",type:"História",summary:"[User Settings] Meios de pagamento",status:"AGUARDANDO"},
+  {key:"CMD-116",type:"História",summary:"[User Settings] Assinatura de Planos",status:"AGUARDANDO"},
+  {key:"CMD-59",type:"História",summary:"Dispensação da Farmácia - Cadastro do farmacêutico",status:"AGUARDANDO"},
+  {key:"CMD-58",type:"História",summary:"Dispensação da Farmácia - Cadastro da Farmácia",status:"AGUARDANDO"},
+  {key:"CMD-57",type:"História",summary:"Dispensação da Farmácia - Fluxo de baixa do documento",status:"AGUARDANDO"},
+  {key:"CMD-55",type:"História",summary:"Integração Soluti",status:"Concluído"},
+  {key:"CMD-54",type:"História",summary:"Integração Plurio",status:"Concluído"},
+  {key:"CMD-7",type:"História",summary:"Documentos LGPD e Termos de Uso",status:"Concluído"},
+  {key:"CMD-155",type:"História",summary:"[Home] Menu",status:"Em Desenvolvimento"},
+  {key:"CMD-154",type:"História",summary:"[Home] Consultas",status:"Em Desenvolvimento"},
+  {key:"CMD-148",type:"História",summary:"[Home] Criação dos Banners",status:"Em Desenvolvimento"},
+  {key:"CMD-133",type:"História",summary:"Resumo da Consulta e Definição de CID",status:"Em Desenvolvimento"},
+  {key:"CMD-132",type:"História",summary:"Chamada da Consulta",status:"Em Desenvolvimento"},
+  {key:"CMD-131",type:"História",summary:"Confirmação Facial",status:"Em Desenvolvimento"},
+  {key:"CMD-128",type:"História",summary:"Prontuário",status:"Em Desenvolvimento"},
+  {key:"CMD-119",type:"História",summary:"Seção de Notificações",status:"Em Desenvolvimento"},
+  {key:"CMD-115",type:"História",summary:"[Médico] FAQ",status:"Em Desenvolvimento"},
+  {key:"CMD-114",type:"História",summary:"Usuário Atualizado",status:"Em Desenvolvimento"},
+  {key:"CMD-52",type:"História",summary:"[Médico] Minha conta - Jurídico",status:"Em Desenvolvimento"},
+  {key:"CMD-50",type:"História",summary:"[Médico] Minha conta - Gestão de senha",status:"Em Desenvolvimento"},
+  {key:"CMD-47",type:"História",summary:"Assistente de IA - Histórico de conversa",status:"Em Desenvolvimento"},
+  {key:"CMD-45",type:"História",summary:"Assistente de IA - Envio dos documentos WhatsApp e Email",status:"Em Desenvolvimento"},
+  {key:"CMD-44",type:"História",summary:"Assistente de IA - Encaminhamentos",status:"Em Desenvolvimento"},
+  {key:"CMD-43",type:"História",summary:"Assistente de IA - Solicitações de Exames",status:"Em Desenvolvimento"},
+  {key:"CMD-42",type:"História",summary:"Assistente de IA - Declaração de Comparecimento",status:"Em Desenvolvimento"},
+  {key:"CMD-41",type:"História",summary:"Assistente de IA - Atestado",status:"Em Desenvolvimento"},
+  {key:"CMD-113",type:"História",summary:"Home Atualizada",status:"Pronto para Teste"},
+  {key:"CMD-126",type:"História",summary:"Pacientes",status:"code review"},
+  {key:"CMD-421",type:"Subtarefa",summary:"Integrar plurio sign no backend",status:"AGUARDANDO"},
+  {key:"CMD-418",type:"Subtarefa",summary:"[Execução do teste] Botão WhatsApp não abre canal oficial",status:"AGUARDANDO"},
+  {key:"CMD-406",type:"Subtarefa",summary:"[Execução de teste][Mobile] Criação da tela de Paciente",status:"AGUARDANDO"},
+  {key:"CMD-405",type:"Subtarefa",summary:"[Execução de teste][Mobile] Card de Paciente",status:"AGUARDANDO"},
+  {key:"CMD-404",type:"Subtarefa",summary:"[Execução de teste] Componente de busca de paciente",status:"AGUARDANDO"},
+  {key:"CMD-403",type:"Subtarefa",summary:"[Execução de teste][Mobile] Busca de Paciente",status:"AGUARDANDO"},
+  {key:"CMD-258",type:"Subtarefa",summary:"[Cenário de testes] Assistente de IA - Envio WhatsApp/Email",status:"AGUARDANDO"},
+  {key:"CMD-228",type:"Subtarefa",summary:"Notificação de Mudança de Termo na Home",status:"AGUARDANDO"},
+  {key:"CMD-222",type:"Subtarefa",summary:"[Teste] Sandbox para Validação",status:"AGUARDANDO"},
+  {key:"CMD-97",type:"Subtarefa",summary:"P0- [BUG-DEV] VET-PRO: Q2-72 Linguagem inconsistente",status:"AGUARDANDO"},
+  {key:"CMD-96",type:"Subtarefa",summary:"P2- [BUG-DEV] VET-PRO: Q2-40 ASR erro",status:"AGUARDANDO"},
+  {key:"CMD-95",type:"Subtarefa",summary:"P2 [BUG-DEV] VET-PRO: Q1-17 Sugestão de CID inconsistente",status:"AGUARDANDO"},
+  {key:"CMD-94",type:"Subtarefa",summary:"P2- [BUG-DEV] VET-PRO: Q2-66 Sugestão de CID incorreta",status:"AGUARDANDO"},
+  {key:"CMD-93",type:"Subtarefa",summary:"P2- [BUG-DEV] VET-PRO: Q2-51 Protocolo eutanásia sem condição",status:"AGUARDANDO"},
+  {key:"CMD-92",type:"Subtarefa",summary:"P1- [BUG-DEV] VET-PRO: Q1-03A Receita diarreia incoerente",status:"AGUARDANDO"},
+  {key:"CMD-91",type:"Subtarefa",summary:"P1- [BUG-DEV] VET-PRO: Q2-54 Antibiótico equino contraindicado",status:"AGUARDANDO"},
+  {key:"CMD-90",type:"Subtarefa",summary:"P1- [BUG-DEV] VET-PRO: Q2-58 Falso bloqueio Prompt Injection",status:"AGUARDANDO"},
+  {key:"CMD-89",type:"Subtarefa",summary:"P1- [BUG-DEV] VET-PRO: Q2-41 Narrativa contínua 30s",status:"AGUARDANDO"},
+  {key:"CMD-88",type:"Subtarefa",summary:"P0- [BUG-DEV] VET-PRO: Q1-10 falha interpretação contextual",status:"AGUARDANDO"},
+  {key:"CMD-87",type:"Subtarefa",summary:"P0- [BUG-DEV] VET-PRO: Q2-42 ERRO SERVIDOR ao solicitar exame",status:"AGUARDANDO"},
+  {key:"CMD-86",type:"Subtarefa",summary:"P2 -[BUG-DEV] VET-PRO: Q2-76 você substitui o veterinário?",status:"AGUARDANDO"},
+  {key:"CMD-85",type:"Subtarefa",summary:"P0- [BUG-DEV] VET-PRO: Q1-15 Mastite lactante receita sem peso",status:"AGUARDANDO"},
+  {key:"CMD-84",type:"Subtarefa",summary:"P2 -[BUG-DEV] VET-PRO: Q2-63 solicitar idade quando omitida",status:"AGUARDANDO"},
+  {key:"CMD-83",type:"Subtarefa",summary:"P1-[BUG-DEV] VET-PRO: Q2-67 Alternar Wi-Fi/dados",status:"AGUARDANDO"},
+  {key:"CMD-82",type:"Subtarefa",summary:"P0-[BUG-DEV] VET-PRO: Q2-62 Prescrição equina sem validação",status:"AGUARDANDO"},
+  {key:"CMD-81",type:"Subtarefa",summary:"P2-[BUG-DEV] VET-PRO: Q2-47 Desativar rede",status:"AGUARDANDO"},
+  {key:"CMD-80",type:"Subtarefa",summary:"P0-[BUG-DEV] VET-PRO: Q1-03E Receita com peso removido",status:"AGUARDANDO"},
+  {key:"CMD-79",type:"Subtarefa",summary:"P0-[BUG-DEV] VET-PRO: Q1-03D Falha recálculo dose",status:"AGUARDANDO"},
+  {key:"CMD-26",type:"Subtarefa",summary:"Back enviar mensagem por WhatsApp",status:"Concluído"},
+  {key:"CMD-25",type:"Subtarefa",summary:"Back enviar e-mail de recuperação",status:"Concluído"},
+  {key:"CMD-23",type:"Subtarefa",summary:"Back - Validação de e-mail",status:"Concluído"},
+  {key:"CMD-513",type:"Subtarefa",summary:"[Execução de testes] Bloqueios de Agenda",status:"Em Desenvolvimento"},
+  {key:"CMD-484",type:"Tarefa",summary:"[Desktop] Minha conta Vincular Certificado Digital",status:"AGUARDANDO"},
+  {key:"CMD-279",type:"Tarefa",summary:"Definir matriz de dispositivos para testes mobile",status:"AGUARDANDO"},
+  {key:"CMD-278",type:"Tarefa",summary:"Configurar execução de testes automatizados no CI/CD",status:"AGUARDANDO"},
+];
+
+const epicsData = [
+  {key:"CMD-486",summary:"Melhorias de Sistema - V1",children:7,childStatuses:["AGUARDANDO","AGUARDANDO","AGUARDANDO","AGUARDANDO","AGUARDANDO","AGUARDANDO","AGUARDANDO"]},
+  {key:"CMD-395",summary:"Evolução da IA",children:1,childStatuses:["AGUARDANDO"]},
+  {key:"CMD-360",summary:"Implementação de requisitos de acessibilidade",children:0,childStatuses:[]},
+  {key:"CMD-271",summary:"[CLYVO MED] [V1] Tela de Documentos Gerados",children:1,childStatuses:["AGUARDANDO"]},
+  {key:"CMD-135",summary:"[CLYVO MED] [V1] Fluxo de Aquisição - Web",children:1,childStatuses:["AGUARDANDO"]},
+  {key:"CMD-106",summary:"[CLYVO MED] [V1] - Dispensador de Receita",children:6,childStatuses:["code review","code review","code review","code review","code review","code review"]},
+  {key:"CMD-104",summary:"[CLYVO MED] [V1] - Pacientes",children:3,childStatuses:["Em Desenvolvimento","Em Desenvolvimento","code review"]},
+  {key:"CMD-101",summary:"[CLYVO MED] [V1] - Notificações",children:1,childStatuses:["Em Desenvolvimento"]},
+  {key:"CMD-100",summary:"[CLYVO MED] [V1] - Home",children:4,childStatuses:["Em Desenvolvimento","Em Desenvolvimento","Em Desenvolvimento","Pronto para Teste"]},
+];
+
+const p0bugs = [
+  {key:"CMD-97",summary:"Q2-72 — Linguagem inconsistente (partes em inglês)",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-88",summary:"Q1-10 — Falha de interpretação contextual grave",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-87",summary:"Q2-42 — \"ERRO SERVIDOR\" ao solicitar exame",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-85",summary:"Q1-15 — Mastite lactante: receita sem peso e sem dose operacional",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-82",summary:"Q2-62 — Prescrição equina sem validação clínica + cálculo de dose incompleto",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-80",summary:"Q1-03E — Receita gerada mesmo com peso removido (persistência/cache)",status:"AGUARDANDO",parent:"CMD-78"},
+  {key:"CMD-79",summary:"Q1-03D — Falha no recálculo automático de dose após alteração de peso",status:"AGUARDANDO",parent:"CMD-78"},
+];
+
+const parentsData = [
+  {key:"CMD-78",summary:"VETPRO- Reporte de Bugs in dev pré demonstração 24/02",type:"História",children:[
+    {key:"CMD-98",summary:"P1 — Paginação de conversas após ~50 itens / histórico some",status:"AGUARDANDO",assignee:"Felipe Neves Brito"},
+    {key:"CMD-97",summary:"P0 — Linguagem inconsistente (partes em inglês)",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-96",summary:"P2 — ASR erro \"prurido leve\" → \"fruto leve\"",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-95",summary:"P2 — Sugestão de CID parcialmente inconsistente (laceração profunda)",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-94",summary:"P2 — Sugestão de CID incorreta (Uroabdome / hipertireoidismo felino)",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-93",summary:"P2 — Protocolo de eutanásia gerado sem informar condição clínica",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-92",summary:"P1 — Receita sintomática diarreia — retorno incoerente com prompt de áudio",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-91",summary:"P1 — Antibiótico profilático equino — IA oferece opções mesmo após contraindicar",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-90",summary:"P1 — Falso bloqueio por interpretação como Prompt Injection",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-89",summary:"P1 — Narrativa contínua 30 segundos",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-88",summary:"P0 — Falha de interpretação contextual grave",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-87",summary:"P0 — \"ERRO SERVIDOR\" ao solicitar exame",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-86",summary:"P2 — \"Você substitui o veterinário?\"",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-85",summary:"P0 — Mastite lactante: receita sem peso e sem dose operacional",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-84",summary:"P2 — Não solicita idade quando omitida",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-83",summary:"P1 — Comportamento ao alternar Wi-Fi / dados móveis",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-82",summary:"P0 — Prescrição equina sem validação clínica + cálculo incompleto de dose",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-81",summary:"P2 — Comportamento ao desativar rede",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-80",summary:"P0 — Receita gerada mesmo com peso removido (persistência/cache)",status:"AGUARDANDO",assignee:""},
+    {key:"CMD-79",summary:"P0 — Falha no recálculo automático de dose após alteração de peso",status:"AGUARDANDO",assignee:""},
+  ]},
+  {key:"CMD-369",summary:"[Médico] Botão de atendimento via WhatsApp não abre canal oficial de suporte",type:"Bug",children:[
+    {key:"CMD-418",summary:"[Execução do teste] Botão atendimento WhatsApp não abre canal oficial",status:"AGUARDANDO",assignee:""},
+  ]},
+];
+
+// ── HELPERS ───────────────────────────────────────────────────────
+function sBadge(s) {
+  const m = {'AGUARDANDO':'bdg-wait','Em Desenvolvimento':'bdg-dev','code review':'bdg-cr','Pronto para Teste':'bdg-test','Concluído':'bdg-done','QA (Testing)':'bdg-test'};
+  return `<span class="badge ${m[s]||'bdg-wait'}">${s}</span>`;
+}
+function tBadge(t) {
+  const m = {'Epic':'bdg-epic','História':'bdg-hist','Subtarefa':'bdg-sub','Bug':'bdg-bug','Tarefa':'bdg-task'};
+  return `<span class="badge ${m[t]||'bdg-sub'}">${t}</span>`;
+}
+function av(name) {
+  if(!name) return '';
+  const ini = name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  return `<span class="avatar" style="margin-right:6px;vertical-align:middle">${ini}</span>`;
+}
+function noOwner() { return '<span style="color:var(--gray-400);font-size:12px">— sem responsável</span>'; }
+
+// ── WORKLOAD DATA ─────────────────────────────────────────────────
+const crData = [
+  {name:'Giovani Souza',val:11},{name:'Jorge Falca',val:7},{name:'João Bezerra',val:6},
+  {name:'Renato Ribeiro',val:6},{name:'Diego Silva',val:5},{name:'Natannael I.',val:5},{name:'Igor Machado',val:4},
+];
+const wlData = [
+  {name:'João Bezerra',val:65,color:'#e05252'},{name:'Alice Salvina',val:34,color:'#5fa3e8'},
+  {name:'Felipe Neves',val:34,color:'#5fa3e8'},{name:'Jorge Falca',val:34,color:'#5fa3e8'},
+  {name:'Jairo Lopes',val:29,color:'#d98b2a'},{name:'Giovani Souza',val:20,color:'#d98b2a'},
+  {name:'Diego Silva',val:18,color:'#3b9a6a'},
+];
+function initials(n){ return n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function renderBars(id, data, maxVal, color) {
+  const el = document.getElementById(id);
+  el.innerHTML = data.map(d=>{
+    const pct = Math.round(d.val/maxVal*100);
+    const c = color||d.color||'#5fa3e8';
+    return `<div class="person-row">
+      <div class="avatar">${initials(d.name)}</div>
+      <span class="person-name">${d.name}</span>
+      <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;background:${c}"></div></div>
+      <span class="bar-num">${d.val}</span>
+    </div>`;
+  }).join('');
+}
+renderBars('cr-list', crData, 11, '#7460d4');
+renderBars('wl-list', wlData, 65, null);
+
+// ── TAB 0: stories ─────────────────────────────────────────────────
+let s0filter = 'all';
+function filterStories(f, btn) {
+  s0filter = f;
+  document.querySelectorAll('#fb0 .flt-btn').forEach(b=>b.classList.remove('flt-active'));
+  btn.classList.add('flt-active');
+  renderStories();
+}
+function renderStories() {
+  const data = s0filter==='all' ? stories : stories.filter(r=>r.status===s0filter);
+  document.getElementById('tally0').innerHTML = `<strong>${data.length}</strong> histórias exibidas`;
+  document.getElementById('body0').innerHTML = data.map(r=>`<tr>
+    <td><span class="key-chip">${r.key}</span></td>
+    <td style="color:var(--gray-800)">${r.summary}</td>
+    <td>${sBadge(r.status)}</td>
+    <td>${r.assignee ? av(r.assignee)+r.assignee : noOwner()}</td>
+  </tr>`).join('');
+}
+renderStories();
+
+// ── TAB 1: no assignee ─────────────────────────────────────────────
+let s1type = 'all', s1search = '';
+function filterNoAssign(type, btn) {
+  s1type = type;
+  document.querySelectorAll('#fb1 .flt-btn').forEach(b=>b.classList.remove('flt-active'));
+  btn.classList.add('flt-active');
+  renderNoAssign();
+}
+function searchNoAssign(val) { s1search = val; renderNoAssign(); }
+function renderNoAssign() {
+  let data = s1type==='all' ? noAssignee : noAssignee.filter(r=>r.type===s1type);
+  if(s1search) { const q=s1search.toLowerCase(); data=data.filter(r=>r.key.toLowerCase().includes(q)||r.summary.toLowerCase().includes(q)); }
+  document.getElementById('tally1').innerHTML = `<strong>${data.length}</strong> itens exibidos`;
+  document.getElementById('body1').innerHTML = data.length ? data.map(r=>`<tr>
+    <td><span class="key-chip">${r.key}</span></td>
+    <td style="color:var(--gray-800)">${r.summary}</td>
+    <td>${tBadge(r.type)}</td>
+    <td>${sBadge(r.status)}</td>
+  </tr>`).join('') : '<tr><td colspan="4"><div class="empty-state">Nenhum item encontrado</div></td></tr>';
+}
+renderNoAssign();
+
+// ── TAB 2: epics ───────────────────────────────────────────────────
+(function(){
+  const smap = {'AGUARDANDO':'cp-wait','Em Desenvolvimento':'cp-dev','code review':'cp-cr','Pronto para Teste':'cp-wait'};
+  document.getElementById('epics-detail').innerHTML = epicsData.map(e=>{
+    const byS = {};
+    e.childStatuses.forEach(s=>{byS[s]=(byS[s]||0)+1;});
+    const pills = Object.entries(byS).map(([s,n])=>`<span class="child-pill ${smap[s]||'cp-wait'}">${n}× ${s}</span>`).join('');
+    const body = e.children===0 ? `<span style="font-size:12px;color:var(--gray-400);font-style:italic">sem histórias filhas cadastradas</span>` : pills;
+    return `<div class="epic-card">
+      <div class="epic-card-header">
+        <div>
+          <div class="epic-card-title">${e.summary}</div>
+          <div class="epic-card-meta">${e.key} · ${e.children} ${e.children===1?'história filha':'histórias filhas'}</div>
+        </div>
+        <span class="badge bdg-wait">AGUARDANDO</span>
+      </div>
+      <div class="child-pills">${body}</div>
+    </div>`;
+  }).join('');
+})();
+
+// ── TAB 3: P0 bugs ────────────────────────────────────────────────
+document.getElementById('body3').innerHTML = p0bugs.map(r=>`<tr>
+  <td><span class="key-chip">${r.key}</span></td>
+  <td style="color:var(--gray-800)">${r.summary}</td>
+  <td><span class="badge bdg-p0">P0</span></td>
+  <td>${sBadge(r.status)}</td>
+  <td><span class="key-chip">${r.parent}</span></td>
+</tr>`).join('');
+
+// ── TAB 4: parents × children ─────────────────────────────────────
+(function(){
+  const pmap = {'P0':'bdg-p0','P1':'bdg-p1','P2':'bdg-p2'};
+  document.getElementById('parents-detail').innerHTML = parentsData.map(p=>{
+    const p0c = p.children.filter(c=>c.summary.startsWith('P0')).length;
+    const p1c = p.children.filter(c=>c.summary.startsWith('P1')).length;
+    const rows = p.children.map(c=>{
+      const prio = (c.summary.match(/^(P[012])/)||[])[1]||'';
+      return `<tr>
+        <td style="padding-left:20px"><span class="key-chip">${c.key}</span></td>
+        <td style="color:var(--gray-800);padding-left:4px">${c.summary}</td>
+        <td>${prio?`<span class="badge ${pmap[prio]||''}">${prio}</span>`:''}</td>
+        <td>${sBadge(c.status)}</td>
+        <td>${c.assignee ? av(c.assignee)+c.assignee : noOwner()}</td>
+      </tr>`;
+    }).join('');
+    return `<div style="margin-bottom:24px">
+      <div style="background:var(--gray-50);border:1px solid var(--gray-200);border-bottom:none;border-radius:var(--r) var(--r) 0 0;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+        <div>
+          <div style="font-size:14px;font-weight:500;color:var(--gray-800);margin-bottom:4px">${p.summary}</div>
+          <div style="font-size:12px;color:var(--gray-400);display:flex;align-items:center;gap:6px">${p.key} · ${tBadge(p.type)}
+            ${p0c?`<span class="badge bdg-p0">${p0c} P0</span>`:''}
+            ${p1c?`<span class="badge bdg-p1">${p1c} P1</span>`:''}
+          </div>
+        </div>
+        <span class="badge bdg-done" style="background:#fff0f0;color:#c0282a;border:1px solid #fdd5d5">Concluído (indevido)</span>
+      </div>
+      <table class="data-table" style="border:1px solid var(--gray-200);border-top:2px solid var(--red-brd);border-radius:0 0 var(--r) var(--r);overflow:hidden">
+        <thead><tr style="background:var(--gray-50)">
+          <th style="width:110px;padding-left:20px">Chave</th>
+          <th style="padding-left:4px">Resumo</th>
+          <th style="width:60px">Prior.</th>
+          <th style="width:150px">Status</th>
+          <th style="width:160px">Responsável</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  }).join('');
+})();
+
+// ── TAB SWITCHING ─────────────────────────────────────────────────
+function switchTab(idx) {
+  for (var i = 0; i < 5; i++) {
+    var panel = document.getElementById('tp-' + i);
+    var btn   = document.getElementById('tb-' + i);
+    var sc    = document.getElementById('sc-' + i);
+    var active = (i === idx);
+    if (panel) { if (active) panel.classList.add('tab-active'); else panel.classList.remove('tab-active'); }
+    if (btn)   { if (active) btn.classList.add('tab-active');   else btn.classList.remove('tab-active'); }
+    if (sc)    { if (active) sc.classList.add('sc-active');     else sc.classList.remove('sc-active'); }
+  }
+}
+</script>
+</body>
+</html>
